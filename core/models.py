@@ -16,3 +16,12 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
+
+    def localized(self, lang):
+        return {
+            'title': getattr(self, f'title_{lang}', None) or self.title,
+            'description': getattr(self, f'description_{lang}', None) or self.description,
+            'tech_tags': [tag.strip() for tag in self.tech_stack.split(',') if tag.strip()],
+            'github_url': self.github_url,
+            'live_url': self.live_url,
+        }

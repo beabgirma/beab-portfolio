@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ t.name }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ t.tagline }}{% endblock %}">
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            {% block back %}<a href="{% url 'home' %}" class="back-link">{{ t.back_home }}</a>{% endblock %}
+            <nav class="lang-switch" aria-label="{{ t.language_label }}">
+                {% for code, label in languages.items %}
+                    <a href="{{ request.path }}?lang={{ code }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == current_lang %} aria-current="true"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

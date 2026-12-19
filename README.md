@@ -50,11 +50,20 @@ python manage.py runserver
 
 Then open http://127.0.0.1:8000/.
 
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ### Environment Variables
 
-| Variable            | Purpose                                   | Default (development only) |
-|---------------------|-------------------------------------------|----------------------------|
-| `DJANGO_SECRET_KEY` | Cryptographic signing key                 | Insecure placeholder       |
+| Variable               | Purpose                              | Default                                  |
+|------------------------|--------------------------------------|------------------------------------------|
+| `DJANGO_SECRET_KEY`    | Cryptographic signing key            | Development placeholder                  |
+| `DJANGO_DEBUG`         | `true` or `false`                    | `false` if a secret key is set, else `true` |
+| `DJANGO_ALLOWED_HOSTS` | Comma-separated production hostnames | Empty (localhost only)                   |
 
 Generate a production key with:
 
@@ -67,17 +76,17 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 1. A request arrives with an optional `?lang=` query parameter.
 2. If the value is a supported language, it is saved to `request.session['lang']`.
 3. Otherwise, the session value is used, falling back to English.
-4. The view passes the matching translation dictionary to the template as `t`, so templates render strings with `{{ t.key }}`.
+4. A context processor gives every template the translations as `t`. Missing keys fall back to English.
 
 ## Roadmap
 
-- [ ] Touches & Rhythm page (music and its parallels to software design)
-- [ ] Experiences & Skills page (internship, seminar delegation, tech stack)
-- [ ] Project detail cards with tech tags and GitHub / live demo links
-- [ ] Shared `base.html` template and a static stylesheet
-- [ ] Language context processor with English fallback for missing keys
-- [ ] Test suite with `pytest-django`
-- [ ] Production deployment with CI/CD
+- [x] Shared `base.html` template and a static stylesheet
+- [x] Language context processor with English fallback for missing keys
+- [x] About, Touches & Rhythm, and Experiences & Skills pages
+- [x] Project cards with tech tags and GitHub / live demo links
+- [x] Test suite with `pytest-django`, run by GitHub Actions
+- [ ] Write the page and project content in all three languages
+- [ ] Production deployment
 
 ## Author
 

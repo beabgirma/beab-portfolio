@@ -1,7 +1,12 @@
 from django.db import models
 
 class Perspective(models.Model):
-    category = models.CharField(max_length=100)
+    CATEGORY_CHOICES = [
+        ('about', 'About & Journey'),
+        ('music', 'Touches & Rhythm'),
+        ('experience', 'Experiences & Skills'),
+    ]
+    category = models.CharField(max_length=100, choices=CATEGORY_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return f"{self.category} (ID: {self.id})"

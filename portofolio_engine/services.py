@@ -2,7 +2,7 @@ from .models import PerspectiveTranslation, Perspective
 from django.db.models import Prefetch,Q
 
 
-def get_localized_perspective(language_code="en"):
+def get_localized_perspective(language_code="en", category=None):
     optimized_query = Perspective.objects.prefetch_related(
         Prefetch(
             'translations',
@@ -12,6 +12,8 @@ def get_localized_perspective(language_code="en"):
             to_attr='prefetched_translations'
         )
     ).order_by('-created_at')
+    if category:
+        optimized_query = optimized_query.filter(category=category)
     results = []
     for parent in optimized_query:
         translation_dict={t.language:t for t in parent.prefetched_translations}
