@@ -1,5 +1,5 @@
 [
-    {
+  {
     "model": "core.project",
     "pk": 5,
     "fields": {
@@ -115,6 +115,272 @@
       "language": "fr",
       "title": "Le fantôme dans la machine",
       "content": "Beab Girma, le « fantôme » derrière cette architecture. Bienvenue sur mon site, où vous découvrirez des projets, des éléments culturels et du contenu multilingue. Préparez-vous à vous divertir pendant les deux prochaines minutes."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 2,
+    "fields": {
+      "category": "about",
+      "created_at": "2026-12-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 4,
+    "fields": {
+      "perspective": 2,
+      "language": "en",
+      "title": "Where I am now",
+      "content": "I am in the final year of my computer science degree at UBC Okanagan in Kelowna, Canada. I mostly build backend systems in Python, and I learn best by taking an idea apart and building it myself. That is how projects like Mini-Redis started."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 5,
+    "fields": {
+      "perspective": 2,
+      "language": "fr",
+      "title": "Où j'en suis",
+      "content": "Je suis en dernière année d'informatique à UBC Okanagan, à Kelowna, au Canada. Je développe surtout des systèmes backend en Python, et j'apprends mieux en décomposant une idée pour la construire moi-même. C'est ainsi que sont nés des projets comme Mini-Redis."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 6,
+    "fields": {
+      "perspective": 2,
+      "language": "am",
+      "title": "አሁን ያለሁበት",
+      "content": "በካናዳ ኬሎና በሚገኘው UBC Okanagan የኮምፒውተር ሳይንስ የመጨረሻ ዓመት ተማሪ ነኝ። በአብዛኛው በPython የbackend ሲስተሞችን እገነባለሁ፤ አንድን ሀሳብ ከፋፍዬ ራሴ ስገነባው በደንብ እማራለሁ። እንደ Mini-Redis ያሉ ፕሮጀክቶች የተጀመሩት በዚህ መንገድ ነው።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 3,
+    "fields": {
+      "category": "about",
+      "created_at": "2026-12-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 7,
+    "fields": {
+      "perspective": 3,
+      "language": "en",
+      "title": "Ethiopian roots, three languages",
+      "content": "I went to the Lycée Guébré-Mariam before moving on to UBC Okanagan. I work in English, French and Amharic, which is why every page of this site exists in all three."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 8,
+    "fields": {
+      "perspective": 3,
+      "language": "fr",
+      "title": "Racines éthiopiennes, trois langues",
+      "content": "J'ai étudié au Lycée Guébré-Mariam avant de rejoindre UBC Okanagan. Je travaille en anglais, en français et en amharique, c'est pourquoi chaque page de ce site existe dans les trois langues."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 9,
+    "fields": {
+      "perspective": 3,
+      "language": "am",
+      "title": "ኢትዮጵያዊ መሠረት፣ ሦስት ቋንቋዎች",
+      "content": "ወደ UBC Okanagan ከመምጣቴ በፊት በሊሴ ገብረማሪያም ተምሬአለሁ። በእንግሊዝኛ፣ በፈረንሳይኛ እና በአማርኛ እሰራለሁ፤ ለዚህም ነው የዚህ ድረ-ገጽ እያንዳንዱ ገጽ በሦስቱም ቋንቋዎች የተዘጋጀው።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 4,
+    "fields": {
+      "category": "music",
+      "created_at": "2026-12-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 10,
+    "fields": {
+      "perspective": 4,
+      "language": "en",
+      "title": "Raised by a pianist",
+      "content": "My father is the pianist Girma Yifrashewa, so the piano was always part of home. I play it too, and it taught me to notice structure: a theme that returns, changes and builds on itself. I look for the same thing in good code."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 11,
+    "fields": {
+      "perspective": 4,
+      "language": "fr",
+      "title": "Élevé par un pianiste",
+      "content": "Mon père est le pianiste Girma Yifrashewa, et le piano a toujours fait partie de la maison. J'en joue aussi, et il m'a appris à remarquer la structure : un thème qui revient, se transforme et se développe. Je cherche la même chose dans un bon code."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 12,
+    "fields": {
+      "perspective": 4,
+      "language": "am",
+      "title": "በፒያኒስት አባት ማደግ",
+      "content": "አባቴ ፒያኒስት ግርማ ይፍራሸዋ ስለሆነ ፒያኖ ሁልጊዜም የቤታችን አካል ነበር። እኔም ፒያኖ እጫወታለሁ፤ መዋቅርን እንዳስተውል አስተምሮኛል፦ የሚመለስ፣ የሚለወጥ እና በራሱ ላይ የሚገነባ ዜማ። በጥሩ ኮድ ውስጥም ተመሳሳይ ነገር እፈልጋለሁ።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 5,
+    "fields": {
+      "category": "music",
+      "created_at": "2026-12-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 13,
+    "fields": {
+      "perspective": 5,
+      "language": "en",
+      "title": "Learning the guitar",
+      "content": "I am teaching myself the guitar. Being a beginner again is a good reminder of how learning works, and it gave me the idea for an app that listens to a chord and teaches you what to do with it."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 14,
+    "fields": {
+      "perspective": 5,
+      "language": "fr",
+      "title": "Apprendre la guitare",
+      "content": "J'apprends la guitare en autodidacte. Redevenir débutant rappelle bien comment on apprend, et cela m'a donné l'idée d'une application qui écoute un accord et vous montre quoi en faire."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 15,
+    "fields": {
+      "perspective": 5,
+      "language": "am",
+      "title": "ጊታር መማር",
+      "content": "ጊታርን በራሴ እየተማርኩ ነው። እንደገና ጀማሪ መሆን መማር እንዴት እንደሚሰራ ያስታውሳል፤ አንድን ኮርድ ሰምቶ ምን ማድረግ እንደሚቻል የሚያስተምር መተግበሪያ ሀሳብም ሰጥቶኛል።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 6,
+    "fields": {
+      "category": "experience",
+      "created_at": "2026-12-19T10:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 16,
+    "fields": {
+      "perspective": 6,
+      "language": "en",
+      "title": "MIS Intern, African Union Commission",
+      "content": "Interned with the Management Information Systems (MIS) team at the African Union Commission."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 17,
+    "fields": {
+      "perspective": 6,
+      "language": "fr",
+      "title": "Stagiaire MIS, Commission de l'Union africaine",
+      "content": "Stage au sein de l'équipe des systèmes d'information de gestion (MIS) de la Commission de l'Union africaine."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 18,
+    "fields": {
+      "perspective": 6,
+      "language": "am",
+      "title": "የMIS ተለማማጅ፣ የአፍሪካ ህብረት ኮሚሽን",
+      "content": "በአፍሪካ ህብረት ኮሚሽን የማኔጅመንት ኢንፎርሜሽን ሲስተምስ (MIS) ቡድን ውስጥ በተለማማጅነት ሰርቻለሁ።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 7,
+    "fields": {
+      "category": "experience",
+      "created_at": "2026-12-19T09:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 19,
+    "fields": {
+      "perspective": 7,
+      "language": "en",
+      "title": "Delegate, Ministry of Commerce seminar, Beijing",
+      "content": "Selected as a delegate to a seminar in Beijing run by China's Ministry of Commerce."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 20,
+    "fields": {
+      "perspective": 7,
+      "language": "fr",
+      "title": "Délégué, séminaire du ministère du Commerce, Pékin",
+      "content": "Sélectionné comme délégué pour un séminaire à Pékin organisé par le ministère chinois du Commerce."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 21,
+    "fields": {
+      "perspective": 7,
+      "language": "am",
+      "title": "ተወካይ፣ የንግድ ሚኒስቴር ሴሚናር፣ ቤጂንግ",
+      "content": "በቻይና ንግድ ሚኒስቴር በቤጂንግ በተዘጋጀ ሴሚናር ላይ በተወካይነት ተመርጫለሁ።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 8,
+    "fields": {
+      "category": "experience",
+      "created_at": "2026-12-19T08:00:00Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 22,
+    "fields": {
+      "perspective": 8,
+      "language": "en",
+      "title": "Technical skills",
+      "content": "Languages: Python, Java, JavaScript, SQL\nBackend: Django, FastAPI, Express\nTools: Git, Docker, Pytest, GitHub Actions"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 23,
+    "fields": {
+      "perspective": 8,
+      "language": "fr",
+      "title": "Compétences techniques",
+      "content": "Langages : Python, Java, JavaScript, SQL\nBackend : Django, FastAPI, Express\nOutils : Git, Docker, Pytest, GitHub Actions"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 24,
+    "fields": {
+      "perspective": 8,
+      "language": "am",
+      "title": "ቴክኒካዊ ክህሎቶች",
+      "content": "ቋንቋዎች፦ Python, Java, JavaScript, SQL\nBackend፦ Django, FastAPI, Express\nመሣሪያዎች፦ Git, Docker, Pytest, GitHub Actions"
     }
   }
 ]
