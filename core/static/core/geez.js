@@ -4,9 +4,7 @@ const geez = (() => {
         t: 0x1270, ch: 0x1278, n: 0x1290, ny: 0x1298, '': 0x12a0, k: 0x12a8, w: 0x12c8, z: 0x12d8,
         zh: 0x12e0, y: 0x12e8, d: 0x12f0, j: 0x1300, g: 0x1308, ts: 0x1338, f: 0x1348, p: 0x1350,
     };
-    const EXTRA_ROWS = { h: [0x1210, 0x1280], "k'": [0x1240], '': [0x12d0], "t'": [0x1320], "ch'": [0x1328] };
     const ORDERS = { u: 1, i: 2, a: 3, e: 4, none: 5, o: 6 };
-    const ORDER_SOUNDS = ['e', 'u', 'i', 'a', 'é', '', 'o'];
     const CONSONANTS = [
         ['sch', 'sh'], ['sh', 'sh'], ['ch', 'ch'], ['ph', 'f'], ['th', 't'], ['ck', 'k'], ['kh', 'k'],
         ['gh', 'g'], ['zh', 'zh'], ['ts', 'ts'], ['tz', 'ts'], ['ñ', 'ny'], ['b', 'b'], ['d', 'd'],
@@ -88,7 +86,7 @@ const geez = (() => {
         return result;
     }
 
-        function write(text) {
+    function write(text) {
         const words = text.match(/[\p{L}\p{M}]+/gu) ?? [];
         const written = words.map((word) => {
             const spelling = normalize(word);
@@ -99,18 +97,68 @@ const geez = (() => {
         return written.includes(null) ? '' : written.join(' ');
     }
 
-    function show(text, color) {
-        const block = document.querySelector('.name-geez');
-        const output = block.querySelector('.geez-text');
-        const name = write(text);
-        block.hidden = !name;
-        output.textContent = name;
-        output.style.color = color ?? '';
+    const SOUND_ROWS = [...Object.entries(ROWS), ['h', 0x1210], ['h', 0x1280], ['k', 0x1240], ['', 0x12d0], ['t', 0x1320], ['ch', 0x1328]];
+    const CONSONANT_SPELLINGS = {
+        '': ['', 'h'], k: ['k', 'c', 'q', 'ck', 'ch', 'kh', 'x'], s: ['s', 'c', 'x'], j: ['j', 'g'], f: ['f', 'ph'],
+        t: ['t', 'th'], z: ['z', 's', 'x'], zh: ['zh', 'j'], sh: ['sh', 'sch', 's'], g: ['g', 'gh'], h: ['h', 'j'],
+        v: ['v', 'ph'], w: ['w', 'u', ''], y: ['y', 'i', ''], ny: ['n'],
+    };
+    const VOWEL_SPELLINGS = [
+        ['e', 'a'], ['u', 'oo', 'ou', 'ew', 'w'], ['i', 'y', 'ee', 'ea', 'ie', 'e'], ['a', 'ah', 'y'],
+        ['e', 'a', 'ai', 'ay', 'ei', 'ey', 'eh', 'ee'], ['', 'e', 'i'], ['o', 'au', 'oe', 'oh', 'ou', 'eau', 'oa'],
+    ];
+
+    function mismatch(chunk, character) {
+        const code = character.codePointAt(0);
+        const [sound, base] = SOUND_ROWS.find(([, start]) => code >= start && code < start + 7) ?? ['', code];
+        const spellings = CONSONANT_SPELLINGS[sound] ?? [sound];
+        let best = Infinity;
+        for (let split = 0; split <= chunk.length; split += 1) {
+            const consonant = chunk.slice(0, split).replace(/(.)\1/g, '$1');
+            const vowel = chunk.slice(split);
+            const consonantCost = spellings.includes(consonant) ? 0 : 3;
+            const vowelCost = VOWEL_SPELLINGS[code - base]?.includes(vowel) ? 0 : /^[aeiouyhw]*$/.test(vowel) ? 1 : 4;
+            best = Math.min(best, consonantCost + vowelCost);
+        }
+        return best;
     }
 
-    function hide() {
-        document.querySelector('.name-geez').hidden = true;
+    function pairWord(latin, written) {
+        const letters = [...latin.normalize('NFC')];
+        const plain = letters.map((item) => normalize(item).replace(/é/g, 'e').replace(/ñ/g, 'n'));
+        const characters = [...written];
+        const best = new Map();
+        const solve = (from, index) => {
+            if (index === characters.length) return from === letters.length ? { cost: 0, pairs: [] } : { cost: Infinity, pairs: [] };
+            const key = `${from},${index}`;
+            if (best.has(key)) return best.get(key);
+            let result = { cost: Infinity, pairs: [] };
+            for (let to = from; to <= Math.min(from + 5, letters.length); to += 1) {
+                const rest = solve(to, index + 1);
+                const cost = rest.cost + (to === from ? 5 : mismatch(plain.slice(from, to).join(''), characters[index]));
+                if (cost < result.cost) {
+                    result = { cost, pairs: [{ latin: letters.slice(from, to).join(''), geez: characters[index] }, ...rest.pairs] };
+                }
+            }
+            best.set(key, result);
+            return result;
+        };
+        const merged = [];
+        solve(0, 0).pairs.forEach((pair) => {
+            if (!pair.latin && merged.length) merged[merged.length - 1].geez += pair.geez;
+            else merged.push(pair);
+        });
+        return merged;
     }
 
-    return { show, hide };
+    function pair(text) {
+        const translated = write(text) !== '';
+        return text.split(/([\p{L}\p{M}]+)/u).filter(Boolean).flatMap((part) => {
+            if (!/^[\p{L}\p{M}]+$/u.test(part)) return [{ latin: part, geez: part.trim() ? '' : ' ', gap: true }];
+            if (translated) return pairWord(part, write(part));
+            return [...part].map((character) => ({ latin: character, geez: '' }));
+        });
+    }
+
+    return { pair, canWrite: (text) => write(text) !== '' };
 })();

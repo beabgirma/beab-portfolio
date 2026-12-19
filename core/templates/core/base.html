@@ -12,6 +12,14 @@
     <div class="container">
         <div class="top-bar">
             {% block back %}<a href="{% url 'home' %}" class="back-link">{{ t.back_home }}</a>{% endblock %}
+            {% with page=request.resolver_match.url_name %}
+            <nav class="site-nav" aria-label="{{ t.nav_label }}">
+                <a href="{% url 'projects' %}"{% if page == 'projects' %} aria-current="page"{% endif %}>{{ t.nav_projects }}</a>
+                <a href="{% url 'experience' %}"{% if page == 'experience' %} aria-current="page"{% endif %}>{{ t.nav_experience }}</a>
+                <a href="{% url 'about' %}"{% if page == 'about' %} aria-current="page"{% endif %}>{{ t.nav_about }}</a>
+                <a href="{% url 'music' %}"{% if page == 'music' %} aria-current="page"{% endif %}>{{ t.nav_music }}</a>
+            </nav>
+            {% endwith %}
             <nav class="lang-switch" aria-label="{{ t.language_label }}">
                 {% for code, label in languages.items %}
                     <a href="{{ request.path }}?lang={{ code }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == current_lang %} aria-current="true"{% endif %}>{{ label }}</a>

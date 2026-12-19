@@ -4,9 +4,12 @@
 {% block title %}{{ t.name }} | {{ t.page_title_suffix }}{% endblock %}
 {% block back %}{% endblock %}
 {% block head %}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad&display=swap">
     <script>
         try {
-            if (!sessionStorage.getItem('introSeen')) {
+            const [visit] = performance.getEntriesByType('navigation');
+            if (visit?.type === 'reload' || !sessionStorage.getItem('introSeen')) {
                 document.documentElement.classList.add('intro');
                 sessionStorage.setItem('introSeen', '1');
             }
@@ -14,21 +17,23 @@
     </script>
     <script src="{% static 'core/geez.js' %}" defer></script>
     <script src="{% static 'core/name-code.js' %}" defer></script>
+    <script src="{% static 'core/fidel.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
 <!-- DYNAMIC HERO HEADER (Connected to Django context) -->
-<header class="hero">
+<canvas class="fidel" aria-hidden="true"></canvas>
+<header class="hero first-screen">
     <div class="hero-name">
         <code class="intro-code" aria-hidden="true">print(<span>"{{ t.name }}"</span>)</code>
         <h1 id="name-output" aria-live="polite">{{ t.name }}</h1>
     </div>
-           <div class="name-geez" aria-live="polite" hidden>
+    <div class="name-geez" aria-live="polite" hidden>
         <p class="geez-text" lang="am"></p>
         <p class="geez-comment"># {{ t.geez_comment }}</p>
     </div>
     <p>{{ t.tagline }}</p>
-    <div class="name-editor" data-name="{{ t.name }}">
+    <div class="name-editor" data-name="{{ t.name }}" data-latin-name="Beab Girma Yifrashewa">
         <button type="button" class="editor-button" data-action="edit" aria-expanded="false" aria-controls="name-editor-panel" hidden>{{ t.edit_code }}</button>
         <div class="editor-panel" id="name-editor-panel" hidden>
             <textarea rows="2" maxlength="300" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="{{ t.code_label }}" aria-describedby="name-editor-error"></textarea>
@@ -39,10 +44,11 @@
             </div>
         </div>
     </div>
+    <a href="#explore" class="scroll-hint" aria-label="{{ t.scroll_hint }}"></a>
 </header>
 
 <!-- Bento Grid -->
-<div class="bento-grid">
+<div class="bento-grid" id="explore">
 
     <!-- TOP LEFT: ABOUT -->
     <a href="{% url 'about' %}" class="bento-card">

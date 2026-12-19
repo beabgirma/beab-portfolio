@@ -11,6 +11,9 @@
     const panel = editor.querySelector('.editor-panel');
     const input = editor.querySelector('textarea');
     const errorMessage = editor.querySelector('.editor-error');
+    const geezBlock = document.querySelector('.name-geez');
+    const geezName = geezBlock.querySelector('.geez-text');
+    const introText = document.querySelector('.intro-code span');
 
     function evaluate(expression, variables, line) {
         const text = expression.trim();
@@ -46,17 +49,52 @@
         return { text, color };
     }
 
-    function show(text, color) {
-        output.textContent = text;
+    function write(target, pairs, script, hint) {
+        target.replaceChildren(...pairs.map((item, index) => {
+            if (item.gap) return document.createTextNode(item[script]);
+            const letter = document.createElement('span');
+            letter.className = 'letter';
+            letter.dataset.pair = index;
+            letter.dataset.geez = item.geez;
+            letter.textContent = item[script];
+            if (hint && item[hint]) letter.dataset.hint = item[hint];
+            return letter;
+        }));
+        target.setAttribute('aria-label', target.textContent);
+    }
+
+    function light(event) {
+        const letter = event.target.closest?.('.letter');
+        document.querySelectorAll('.letter.lit').forEach((lit) => lit.classList.remove('lit'));
+        if (letter) document.querySelectorAll(`.letter[data-pair="${letter.dataset.pair}"]`).forEach((match) => match.classList.add('lit'));
+    }
+
+    function showOriginal() {
+        const isGeez = document.documentElement.lang === 'am';
+        write(output, geez.pair(editor.dataset.latinName), isGeez ? 'geez' : 'latin', isGeez ? 'latin' : 'geez');
+        output.style.color = '';
+        output.classList.remove('custom-color');
+        geezBlock.hidden = true;
+    }
+
+    function showVisitor(text, color) {
+        const pairs = geez.pair(text);
+        write(output, pairs, 'latin');
         output.style.color = color ?? '';
         output.classList.toggle('custom-color', color !== undefined);
+        geezBlock.hidden = !geez.canWrite(text);
+        write(geezName, geezBlock.hidden ? [] : pairs, 'geez');
+        geezName.style.color = color ?? '';
+    }
+
+    function animate() {
         document.documentElement.classList.remove('intro');
         output.classList.remove('just-ran');
         void output.offsetWidth;
         output.classList.add('just-ran');
     }
 
-        function remember(key, value) {
+    function remember(key, value) {
         try {
             if (value) sessionStorage.setItem(key, value);
             else sessionStorage.removeItem(key);
@@ -71,14 +109,20 @@
         }
     }
 
+    function display() {
+        errorMessage.textContent = '';
+        const result = execute(input.value);
+        const isOriginal = input.value === originalCode;
+        if (isOriginal) showOriginal();
+        else showVisitor(result.text, result.color);
+        remember('visitorCode', isOriginal ? '' : input.value);
+        return result;
+    }
+
     function run() {
         try {
-            errorMessage.textContent = '';
-            const result = execute(input.value);
-            const isOriginal = input.value === originalCode;
-            show(result.text, isOriginal ? undefined : result.color);
-            geez.show(result.text, result.color);
-            remember('visitorCode', isOriginal ? '' : input.value);
+            display();
+            animate();
         } catch (error) {
             errorMessage.textContent = error.message;
         }
@@ -86,10 +130,7 @@
 
     function reset() {
         input.value = originalCode;
-        errorMessage.textContent = '';
-        show(originalName);
-        geez.hide();
-        remember('visitorCode', '');
+        run();
     }
 
     function setOpen(open) {
@@ -103,13 +144,23 @@
         (open ? input : editButton).focus();
     }
 
-    const savedCode = recall('visitorCode');
-    input.value = savedCode ?? originalCode;
-    if (savedCode) run();
+    input.value = recall('visitorCode') ?? originalCode;
+    try {
+        introText.textContent = `"${display().text.replace(/\n/g, ' ')}"`;
+    } catch (error) {
+        input.value = originalCode;
+        showOriginal();
+    }
     setOpen(recall('editorOpen') === '1');
+
+    const fontReady = document.fonts.load('400 1em "Playwrite FR Trad"').catch(() => {});
+    const timeLimit = new Promise((resolve) => setTimeout(resolve, 1000));
+    Promise.race([fontReady, timeLimit]).then(() => document.documentElement.classList.add('intro-ready'));
 
     editButton.hidden = false;
     editButton.addEventListener('click', () => toggle(panel.hidden));
+    document.addEventListener('pointerover', light);
+    document.addEventListener('pointerdown', light);
     editor.querySelector('[data-action="run"]').addEventListener('click', run);
     editor.querySelector('[data-action="reset"]').addEventListener('click', reset);
     editor.addEventListener('keydown', (event) => {
