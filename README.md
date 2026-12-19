@@ -45,10 +45,21 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
+python manage.py loaddata content
 python manage.py runserver
 ```
 
 Then open http://127.0.0.1:8000/.
+
+### Content
+
+Projects and page entries live in `core/fixtures/content.json`. After editing them in `/admin`, save them back to Git with:
+
+```bash
+python -Xutf8 manage.py dumpdata core portofolio_engine --indent 2 -o core/fixtures/content.json
+```
+
+Running `loaddata content` replaces matching entries in the local database with the saved versions.
 
 ### Tests
 

@@ -2,6 +2,7 @@ import re
 from pathlib import Path
 
 import pytest
+from django.core.management import call_command
 
 from core.models import Project
 from core.translations import TRANSLATIONS, get_translations
@@ -73,3 +74,14 @@ def test_unknown_page_uses_translated_404(client):
     response = client.get('/nope/', {'lang': 'fr'})
     assert response.status_code == 404
     assert TRANSLATIONS['fr']['not_found_title'] in response.content.decode()
+
+
+@pytest.mark.parametrize('lang', TRANSLATIONS)
+def test_saved_content_is_complete_in_every_language(client, lang):
+    call_command('loaddata', 'content', verbosity=0)
+    projects = client.get('/projects/', {'lang': lang}).context['projects']
+    entries = client.get('/about/', {'lang': lang}).context['entries']
+    suffix = '' if lang == 'en' else f'_{lang}'
+    assert len(projects) == Project.objects.count() > 0
+    assert all(getattr(project, f'description{suffix}') for project in Project.objects.all())
+    assert entries and all(entry['language'] == lang for entry in entries)

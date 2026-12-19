@@ -1,0 +1,104 @@
+[
+  {
+    "model": "core.project",
+    "pk": 1,
+    "fields": {
+      "title": "MIS Cloud Dashboard",
+      "title_fr": "Tableau de Bord Cloud MIS",
+      "title_am": "የMIS ክላውድ ዳሽቦርድ",
+      "description": "A FastAPI backend for tracking internal services and their status. Routers, business logic and SQLite storage are kept in separate layers, and a background task checks each service's URL every 30 seconds. Tests run automatically with Pytest and GitHub Actions.",
+      "description_fr": "Un backend FastAPI pour suivre les services internes et leur état. Les routes, la logique métier et le stockage SQLite sont séparés en couches, et une tâche de fond vérifie l'URL de chaque service toutes les 30 secondes. Les tests s'exécutent automatiquement avec Pytest et GitHub Actions.",
+      "description_am": "የውስጥ አገልግሎቶችን እና ሁኔታቸውን ለመከታተል በFastAPI የተገነባ backend። Routers፣ የንግድ አመክንዮ እና የSQLite ማከማቻ በተለያዩ ንብርብሮች የተለዩ ናቸው፤ የጀርባ ተግባር የእያንዳንዱን አገልግሎት URL በየ30 ሰከንዱ ይፈትሻል። ሙከራዎች በPytest እና GitHub Actions በራስ-ሰር ይሰራሉ።",
+      "tech_stack": "Python, FastAPI, Pydantic, SQLite, Docker, Pytest, GitHub Actions",
+      "github_url": "https://github.com/beabgirma/mis-cloudops-dashboard",
+      "live_url": "",
+      "created_at": "2026-08-14T09:35:47.673Z"
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 2,
+    "fields": {
+      "title": "Study Companion Backend",
+      "title_fr": "Backend Study Companion",
+      "title_am": "Study Companion Backend",
+      "description": "The backend for a study app, in progress. Accounts with hashed passwords and token-based login are in place, along with a database schema for uploads, summaries and flashcards. File processing and AI-generated flashcards are the next step.",
+      "description_fr": "Le backend d'une application d'étude, en cours de développement. Les comptes avec mots de passe hachés et la connexion par jeton sont en place, ainsi que le schéma de base de données pour les fichiers, les résumés et les cartes de révision. Le traitement des fichiers et la génération de cartes par IA sont la prochaine étape.",
+      "description_am": "በመገንባት ላይ ያለ የጥናት መተግበሪያ backend። የተጠቃሚ መለያዎች፣ የተመሰጠሩ (hashed) የይለፍ ቃላት እና በtoken የሚሰራ መግቢያ እንዲሁም ለፋይሎች፣ ማጠቃለያዎች እና የማስታወሻ ካርዶች የሚሆን የዳታቤዝ መዋቅር ተዘጋጅተዋል። ፋይሎችን ማቀናበር እና በAI ካርዶችን ማመንጨት ቀጣዩ ደረጃ ነው።",
+      "tech_stack": "Node.js, Express, SQLite, JWT",
+      "github_url": "https://github.com/beabgirma/Study_Companion_App",
+      "live_url": "",
+      "created_at": "2026-08-14T09:43:27.993Z"
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 3,
+    "fields": {
+      "title": "Mini-Redis Key-Value Database",
+      "title_fr": "Base de Données Clé-Valeur Mini-Redis",
+      "title_am": "Mini-Redis የቁልፍ-እሴት ዳታቤዝ",
+      "description": "A small key-value database in Python, built to learn how Redis works inside. Clients connect over TCP sockets and send text commands (SET, GET, DELETE, EXISTS), and data is saved to disk so it survives a restart. The storage layer and commands are tested with Pytest.",
+      "description_fr": "Une petite base de données clé-valeur en Python, créée pour comprendre le fonctionnement interne de Redis. Les clients se connectent par sockets TCP et envoient des commandes texte (SET, GET, DELETE, EXISTS), et les données sont enregistrées sur disque pour survivre à un redémarrage. Le stockage et les commandes sont testés avec Pytest.",
+      "description_am": "Redis በውስጡ እንዴት እንደሚሰራ ለመረዳት በPython የተገነባ ትንሽ የቁልፍ-እሴት ዳታቤዝ። ደንበኞች በTCP ሶኬት ተገናኝተው የጽሑፍ ትዕዛዞችን (SET, GET, DELETE, EXISTS) ይልካሉ፤ መረጃው ዳግም ከተነሳ በኋላ እንዳይጠፋ በዲስክ ላይ ይቀመጣል። ማከማቻው እና ትዕዛዞቹ በPytest ተፈትሸዋል።",
+      "tech_stack": "Python, TCP Sockets, Pytest",
+      "github_url": "https://github.com/beabgirma/mini-redis",
+      "live_url": "",
+      "created_at": "2026-08-14T09:46:01.598Z"
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 4,
+    "fields": {
+      "title": "BJNS Food Delivery Backend API",
+      "title_fr": "BJNS API Backend de Livraison de Repas",
+      "title_am": "BJNS የምግብ ማድረሻ የኋለኛ ክፍል (Backend) API",
+      "description": "Architected a RESTful food delivery backend API in a 4-person Agile team using FastAPI, Docker, and Pytest. Designed a modular multi-layered architecture (schemas, services, repositories) with JWT user authentication, role-based authorization (Customers vs. Restaurant Owners), and full menu/order management workflows.",
+      "description_fr": "Conception d'une API backend RESTful de livraison de repas au sein d'une équipe Agile de 4 personnes utilisant FastAPI, Docker et Pytest. Architecture modulaire multicouche (schémas, services, dépôts) intégrant l'authentification JWT, l'autorisation basée sur les rôles (clients vs restaurateurs) et la gestion complète des commandes.",
+      "description_am": "በFastAPI፣ Docker እና Pytest በመጠቀም በ4 አባላት Agile ቡድን ውስጥ የRESTful ምግብ ማድረሻ የኋለኛ ክፍል (backend) API ተገንብቷል። የJWT ተጠቃሚ ማረጋገጫ፣ በኃላፊነት ላይ የተመሰረተ ፈቃድ (ደንበኞች እና የሬስቶራንት ባለቤቶች) እና ሙሉ የምግብ ዝርዝር/ትዕዛዝ አስተዳደር የስራ ሂደቶችን ያካተተ ሞዱላር ባለብዙ ሽፋን አርክቴክቸር የተነደፈ።",
+      "tech_stack": "FastAPI, Python, JWT, Pytest, Docker, Pydantic",
+      "github_url": "https://github.com/beabgirma/BJNS",
+      "live_url": "",
+      "created_at": "2026-08-14T09:48:17.778Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspective",
+    "pk": 1,
+    "fields": {
+      "category": "about",
+      "created_at": "2026-07-30T13:09:42.973Z"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 1,
+    "fields": {
+      "perspective": 1,
+      "language": "en",
+      "title": "The Ghost in the Machine",
+      "content": "Beab Girma, the \"ghost\" behind this architecture. Welcome to my website, where you will see projects, culture and multilingual content. Get ready to be entertained for the next 2 minutes."
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 2,
+    "fields": {
+      "perspective": 1,
+      "language": "am",
+      "title": "በማሽኑ ውስጥ ያለ መንፈስ",
+      "content": "በአብ ግርማ የዚህ አሰራር ወይም መዋቅር ጀርባ ያለው \"መንፈስ\" ነው። የተለያዩ ፕሮጀክቶችን፣ ባህልን እና በበርካታ ቋንቋዎች የተዘጋጁ ይዘቶችን የሚያገኙበት ወደ ድረ-ገጼ እንኳን በደህና መጡ። ለሚቀጥሉት 2 ደቂቃዎች ለመዝናናት ይዘጋጁ።"
+    }
+  },
+  {
+    "model": "portofolio_engine.perspectivetranslation",
+    "pk": 3,
+    "fields": {
+      "perspective": 1,
+      "language": "fr",
+      "title": "Le fantôme dans la machine",
+      "content": "Beab Girma, le « fantôme » derrière cette architecture. Bienvenue sur mon site, où vous découvrirez des projets, des éléments culturels et du contenu multilingue. Préparez-vous à vous divertir pendant les deux prochaines minutes."
+    }
+  }
+]
