@@ -1,4 +1,20 @@
 [
+    {
+    "model": "core.project",
+    "pk": 5,
+    "fields": {
+      "title": "Bayesian Study Planner",
+      "title_fr": "Planificateur d'Étude Bayésien",
+      "title_am": "የBayesian የጥናት እቅድ አውጪ",
+      "description": "A planner that decides how hard to study each day before an exam. A 10-variable Bayesian network estimates the chance of passing and the stress level for each option (intense study, light review or rest), then expected utility picks the best one and adds it to Google Calendar. An independent brute-force calculation checks the results across 96 scenarios.",
+      "description_fr": "Un planificateur qui décide de l'intensité de l'étude pour chaque jour avant un examen. Un réseau bayésien à 10 variables estime les chances de réussite et le niveau de stress pour chaque option (étude intense, révision légère ou repos), puis l'utilité espérée désigne la meilleure, qui est ajoutée à Google Agenda. Un calcul exhaustif indépendant vérifie les résultats sur 96 scénarios.",
+      "description_am": "ከፈተና በፊት በየቀኑ ምን ያህል ማጥናት እንደሚገባ የሚወስን እቅድ አውጪ። 10 ተለዋዋጮች ያሉት የBayesian ኔትወርክ ለእያንዳንዱ አማራጭ (ጠንካራ ጥናት፣ ቀላል ክለሳ ወይም እረፍት) ፈተናውን የማለፍ ዕድልን እና የጭንቀት መጠንን ይገምታል፤ ከዚያም በexpected utility የተሻለውን መርጦ በGoogle Calendar ላይ ያስገባል። ውጤቶቹ በ96 ሁኔታዎች ላይ በተለየ ስሌት ተረጋግጠዋል።",
+      "tech_stack": "Python, pgmpy, Google Calendar API, Pytest",
+      "github_url": "https://github.com/beabgirma/bayesian-calendar",
+      "live_url": "",
+      "created_at": "2026-12-10T12:00:00Z"
+    }
+  },
   {
     "model": "core.project",
     "pk": 1,
