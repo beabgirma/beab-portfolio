@@ -113,6 +113,126 @@ header.hero {
     margin: 0 auto;
 }
 
+/* Name that runs like code */
+.hero-name {
+    position: relative;
+}
+
+.hero-name h1 {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.hero-name h1.custom-color {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.hero-name h1.just-ran {
+    animation: name-appear 0.25s ease-out;
+}
+
+.intro-code {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, "Noto Sans Ethiopic", Ebrima, Nyala, monospace;
+    font-size: min(2rem, 4.6vw);
+    white-space: pre;
+}
+
+.intro-code span {
+    color: var(--accent);
+}
+
+.intro .intro-code {
+    display: flex;
+    animation: code-type 0.6s steps(24) both, code-leave 0.15s 0.85s ease-in forwards;
+}
+
+.intro .hero-name h1 {
+    animation: name-appear 0.25s 0.95s ease-out both;
+}
+
+@keyframes code-type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes code-leave {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes name-appear {
+    from { opacity: 0; transform: scale(0.97); }
+}
+
+.name-editor {
+    max-width: 34rem;
+    margin: 1.5rem auto 0;
+}
+
+.editor-button {
+    padding: 0.45rem 1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.editor-button:hover {
+    border-color: var(--accent);
+}
+
+.editor-button.primary {
+    color: var(--bg-color);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.editor-button:focus-visible,
+.editor-panel textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.editor-panel {
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.editor-panel textarea {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    font: 1rem/1.6 ui-monospace, "Cascadia Code", Consolas, Menlo, "Noto Sans Ethiopic", Ebrima, Nyala, monospace;
+    color: var(--text-main);
+    background: #060912;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    resize: vertical;
+}
+
+.hero .editor-error {
+    max-width: none;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    color: #fda4af;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
 /* Bento Grid */
 .bento-grid {
     display: grid;
@@ -340,4 +460,31 @@ header.page-hero {
     * {
         transition: none !important;
     }
+
+    .hero-name h1,
+    .intro .hero-name h1,
+    .hero-name h1.just-ran {
+        animation: none;
+    }
+
+    .intro .intro-code {
+        display: none;
+    }
+}
+.name-geez:not([hidden]) {
+    margin: 0.5rem 0 2rem;
+}
+
+.hero .geez-text {
+    max-width: none;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-main);
+    overflow-wrap: anywhere;
+}
+
+.hero .geez-comment {
+    font-family: ui-monospace, Consolas, Menlo, "Noto Sans Ethiopic", Ebrima, Nyala, monospace;
+    font-size: 1rem;
 }

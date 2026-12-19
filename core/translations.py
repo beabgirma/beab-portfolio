@@ -10,6 +10,11 @@ LANGUAGE_NAMES = {
 
 TRANSLATIONS = {
     'en': {
+        'geez_comment': 'This is your name in Amharic',
+        'edit_code': 'Edit the code',
+        'run_code': 'Run',
+        'reset_code': 'Put my name back',
+        'code_label': 'Python code for the name above',
         'name': 'Beab Girma Yifrashewa',
         'tagline': 'Software Engineer crafting high-performance backend architectures, cloud systems, and web applications.',
         
@@ -42,6 +47,11 @@ TRANSLATIONS = {
         'language_label': 'Language',
     },
     'fr': {
+        'geez_comment': 'Voici votre nom en amharique',
+        'edit_code': 'Modifier le code',
+        'run_code': 'Exécuter',
+        'reset_code': 'Remettre mon nom',
+        'code_label': 'Code Python du nom ci-dessus',
         'name': 'Beab Girma Yifrashewa',
         'tagline': 'Ingénieur logiciel spécialisé dans les architectures backend haute performance, les systèmes cloud et les applications web.',
         
@@ -74,6 +84,11 @@ TRANSLATIONS = {
         'language_label': 'Langue',
     },
     'am': {
+        'geez_comment': 'ይህ ስምዎ በአማርኛ ነው',
+        'edit_code': 'ኮዱን ይቀይሩ',
+        'run_code': 'አስኪድ',
+        'reset_code': 'ስሜን መልስ',
+        'code_label': 'ከላይ ላለው ስም የPython ኮድ',
         'name': 'በአብ ግርማ ይፍራሸዋ',
         'tagline': 'የሶፍትዌር ኢንጂነር፤ ከፍተኛ አፈፃፀም ያላቸውን የኋለኛ ክፍል (Backend) ሲስተሞች፣ የክላውድ መዋቅሮችን እና የዌብ መተግበሪያዎችን የሚገነባ።',
         

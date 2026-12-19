@@ -1,13 +1,44 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}{{ t.name }} | {{ t.page_title_suffix }}{% endblock %}
 {% block back %}{% endblock %}
+{% block head %}
+    <script>
+        try {
+            if (!sessionStorage.getItem('introSeen')) {
+                document.documentElement.classList.add('intro');
+                sessionStorage.setItem('introSeen', '1');
+            }
+        } catch (error) {}
+    </script>
+    <script src="{% static 'core/geez.js' %}" defer></script>
+    <script src="{% static 'core/name-code.js' %}" defer></script>
+{% endblock %}
 
 {% block content %}
 <!-- DYNAMIC HERO HEADER (Connected to Django context) -->
 <header class="hero">
-    <h1>{{ t.name }}</h1>
+    <div class="hero-name">
+        <code class="intro-code" aria-hidden="true">print(<span>"{{ t.name }}"</span>)</code>
+        <h1 id="name-output" aria-live="polite">{{ t.name }}</h1>
+    </div>
+           <div class="name-geez" aria-live="polite" hidden>
+        <p class="geez-text" lang="am"></p>
+        <p class="geez-comment"># {{ t.geez_comment }}</p>
+    </div>
     <p>{{ t.tagline }}</p>
+    <div class="name-editor" data-name="{{ t.name }}">
+        <button type="button" class="editor-button" data-action="edit" aria-expanded="false" aria-controls="name-editor-panel" hidden>{{ t.edit_code }}</button>
+        <div class="editor-panel" id="name-editor-panel" hidden>
+            <textarea rows="2" maxlength="300" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="{{ t.code_label }}" aria-describedby="name-editor-error"></textarea>
+            <p class="editor-error" id="name-editor-error" role="alert"></p>
+            <div class="editor-actions">
+                <button type="button" class="editor-button primary" data-action="run">{{ t.run_code }}</button>
+                <button type="button" class="editor-button" data-action="reset">{{ t.reset_code }}</button>
+            </div>
+        </div>
+    </div>
 </header>
 
 <!-- Bento Grid -->
